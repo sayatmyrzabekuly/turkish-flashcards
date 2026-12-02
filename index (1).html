@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Türkçe — Қазақша | Сөздік карточкалар</title>
+<style>
+  :root{--bg:#f4f6fb;--panel:#fff;--ink:#172033;--muted:#6b7280;--accent:#6757d9;--accent2:#5142bf;--line:#e6e8f0;--good:#16845b;--bad:#c34d4d}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 56px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+  h1{font-size:clamp(24px,4vw,34px);margin:0;letter-spacing:-.8px}
+  .sub{color:var(--muted);margin:7px 0 0}
+  .pill{background:#ece9ff;color:var(--accent2);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+  .tabs{display:flex;gap:8px;margin:22px 0;flex-wrap:wrap}
+  button,.tab{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:650;transition:.15s}
+  .tab{background:#e9ebf3;color:#4b5563}
+  .tab.active{background:var(--accent);color:white}
+  button.primary{background:var(--accent);color:#fff}
+  button.primary:hover{background:var(--accent2)}
+  button.secondary{background:#eeeff5;color:#30384a}
+  button.danger{background:#fff0f0;color:var(--bad)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 28px #202b4b0a}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+  .stat{background:#f8f8fc;border:1px solid var(--line);padding:14px;border-radius:14px}
+  .stat strong{display:block;font-size:25px}
+  .stat span{font-size:13px;color:var(--muted)}
+  .section-title{font-size:19px;margin:0 0 16px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+  label{display:block;font-size:13px;font-weight:700;color:#50596b;margin-bottom:7px}
+  input{width:100%;padding:13px 14px;border:1px solid #dfe2ec;border-radius:12px;font:inherit;outline:none;background:#fff}
+  input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #6757d91a}
+  .hint{font-size:13px;color:var(--muted);margin:12px 0 0}
+  .hidden{display:none!important}
+  .study{max-width:620px;margin:0 auto;text-align:center}
+  .progress-line{height:7px;background:#eceef5;border-radius:99px;overflow:hidden;margin:8px 0 20px}
+  .progress-line div{height:100%;width:0;background:var(--accent);transition:width .2s}
+  .counter{font-size:13px;color:var(--muted);margin-bottom:14px}
+  .flip-card{perspective:1000px;height:285px;cursor:pointer;outline:none}
+  .flip-inner{height:100%;position:relative;transform-style:preserve-3d;transition:transform .55s}
+  .flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;border:1px solid #e5e1ff;background:linear-gradient(145deg,#fff,#f4f1ff);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-shadow:0 12px 34px #4a3c9412}
+  .face.back{transform:rotateY(180deg);background:linear-gradient(145deg,#f0fbf6,#fff)}
+  .face small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1.5px}
+  .face strong{font-size:clamp(30px,6vw,48px);margin-top:18px;overflow-wrap:anywhere}
+  .tap{font-size:13px;color:var(--muted);margin-top:18px}
+  .controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .controls button{min-width:120px}
+  .rating{display:flex;justify-content:center;gap:10px;margin-top:12px}
+  .rating button{min-width:145px}
+  .word-list{margin-top:20px}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .word-row{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line)}
+  .word-row:last-child{border-bottom:0}
+  .word-row strong{display:block;overflow-wrap:anywhere}
+  .word-row small{color:var(--muted)}
+  .empty{text-align:center;color:var(--muted);padding:30px 12px}
+  .notice{background:#f5f3ff;border-radius:12px;padding:12px 14px;color:#5142bf;font-size:13px;margin-top:16px}
+  .translator{max-width:760px;margin:0 auto}
+  .translate-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .translate-grid textarea{width:100%;min-height:145px;padding:14px;border:1px solid #dfe2ec;border-radius:12px;font:inherit;resize:vertical}
+  .translate-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .result-box{background:#f8f8fc;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:145px;white-space:pre-wrap}
+  .quiz{max-width:680px;margin:0 auto;text-align:center}
+  .quiz-word{font-size:clamp(28px,6vw,42px);font-weight:800;margin:22px 0}
+  .answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+  .answer-option{background:#f5f4fc;border:1px solid #e2def8;color:var(--ink);text-align:left;min-height:58px}
+  .answer-option.correct{background:#e8f7ef;border:1px solid #8bd0ac;color:#126b48}
+  .answer-option.wrong{background:#fff0f0;border:1px solid #e6a0a0;color:#a33333}
+  .feedback{font-weight:700;min-height:24px;margin:12px 0}
+
+  .practice{max-width:680px;margin:0 auto;text-align:center}
+  .practice-word{font-size:clamp(26px,5vw,38px);font-weight:800;margin:20px 0}
+  .letter-bank,.built-letters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0;min-height:48px}
+  .letter-tile{background:#f0edff;color:#5142bf;border:1px solid #d9d2ff;min-width:42px;min-height:44px;padding:9px 12px;border-radius:11px;font-size:19px}
+  .letter-tile:disabled{opacity:.35}
+  .built-slot{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:44px;padding:8px;border:1px dashed #aaa4d5;border-radius:10px;font-size:19px;background:#faf9ff}
+  .practice-input{max-width:420px;margin:12px auto}
+  .practice-feedback{font-weight:700;min-height:26px;margin:14px 0}
+
+  @media(max-width:650px){.translate-grid{grid-template-columns:1fr}.answer-grid{grid-template-columns:1fr}}
+  @media(max-width:650px){.wrap{padding:20px 13px 40px}.form-grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:11px}.stat strong{font-size:21px}.panel{padding:17px}.word-row{grid-template-columns:1fr 1fr auto;gap:7px}.word-row button{padding:9px 10px}.flip-card{height:250px}}
+select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:12px;background:white;max-width:100%}.topic-check{display:inline-flex;align-items:center;gap:6px;margin:6px 12px 6px 0}.topic-check input{width:auto}.rating{flex-wrap:wrap}.topic-row{padding:12px 0;border-bottom:1px solid var(--line)}
+
+:root{--bg:#f3f6f5;--panel:#fff;--ink:#20332e;--muted:#63766e;--accent:#176b54;--accent2:#105440;--line:#dce7e1;--good:#176b54;--bad:#a43c3c}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.5}
+.wrap{max-width:1440px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:32px;padding:28px 32px 48px;align-items:start}.main{min-width:0;max-width:1000px;width:100%;margin:auto}
+.tabs{position:sticky;top:24px;display:flex;flex-direction:column;gap:18px;margin:0;padding:20px 14px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 32px #173e2910}.nav-brand{display:flex;align-items:center;gap:11px;padding:4px 8px 14px;border-bottom:1px solid var(--line)}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--accent);color:white;font-size:25px;font-weight:800}.nav-brand strong,.nav-brand small{display:block}.nav-brand small,.nav-footer{font-size:11px;color:var(--muted)}.nav-group{display:grid;gap:4px}.nav-label{font-size:10px;letter-spacing:1.5px;font-weight:800;color:var(--muted);padding:0 10px 5px}.tab{display:flex;align-items:center;gap:10px;text-align:left;background:transparent;color:var(--ink);font-size:14px;padding:11px 10px;min-height:44px}.tab span{width:23px;text-align:center;font-size:19px}.tab:hover{background:#edf5f0}.tab.active{background:#dcefe5;color:#105440}.nav-footer{padding:10px;border-top:1px solid var(--line)}
+header{margin:10px 0 24px;align-items:flex-start}.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:800;color:var(--accent);margin-bottom:7px}h1{font-size:clamp(25px,3.5vw,39px);line-height:1.2;letter-spacing:-1.2px}.title-dot{color:#24966f}.pill{background:#e1efe7;color:var(--accent2)}.sub{font-size:14px}.stats{gap:14px}.stat{background:white;border-radius:18px;padding:18px;border:1px solid var(--line)}.stat strong{font-size:30px;color:var(--accent);line-height:1.2;margin-bottom:5px}.stat span{font-size:12px}.main> .stats .stat:last-child strong{color:#a26727}.filter-bar{align-items:center;justify-content:space-between;background:#e6eee9;border-radius:14px;padding:10px 14px;margin:20px 0}.filter-bar label{margin:0;color:var(--ink)}.filter-bar select{min-width:190px;max-width:100%;border-color:#cbdcd2}.panel{padding:clamp(18px,3vw,32px);border-radius:24px;box-shadow:0 10px 35px #173e2909;min-height:320px}.section-title,h2{letter-spacing:-.4px;font-size:23px;margin:0 0 18px}.study,.quiz,.practice{max-width:720px}.progress-line{background:#e5eee8}.face{background:linear-gradient(145deg,#fff,#e6f2eb);border-color:#d1e5d9;box-shadow:0 12px 28px #173e2910}.face.back{background:linear-gradient(145deg,#d9eee3,#fff)}.face strong{color:#174e3d}.flip-card{height:310px}.controls button,.rating button{min-height:46px}.rating button{min-width:0;flex:1}.secondary{background:#e9f0ec!important;color:#25483a!important}.notice{background:#e8f3ec;color:#205b45}.answer-option,.letter-tile,.built-slot{background:#eef5f0;color:#24523f;border-color:#cbded2}.result-box{background:#f5f8f6}.topic-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.topic-row strong{margin-right:auto;overflow-wrap:anywhere}.topic-check{background:#eef5f0;padding:8px 12px;border-radius:10px;overflow-wrap:anywhere}.word-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(120px,auto)}.word-row button{margin:3px 0}.toolbar input{flex:1;min-width:160px;width:auto}.toolbar{align-items:center}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.flip-card:focus-visible{outline:3px solid #78bfa4;outline-offset:3px}#srsArea{background:#f0f7f2;border:1px solid var(--line);border-radius:22px;padding:24px 16px;margin:18px 0;min-height:180px}#srsRating{margin-bottom:18px}#srsRating button{flex:1 1 130px}#srsRating button:nth-child(3),#srsRating button:nth-child(4){background:#d9eee3!important}.empty{padding:44px 12px}
+@media(max-width:900px){.wrap{display:block;padding:16px 18px 36px}.tabs{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px;margin-bottom:22px}.nav-brand,.nav-footer{display:none}.nav-group{gap:3px}.tab{font-size:13px;padding:9px 6px;gap:5px}.tab span{width:18px}.main{max-width:850px}}
+@media(max-width:520px){.wrap{padding:10px 10px 30px}.tabs{gap:5px;padding:9px;border-radius:16px;margin-bottom:18px}.nav-label{font-size:9px;padding:0 3px 4px;letter-spacing:.8px}.tab{font-size:11px;line-height:1.2;min-height:43px;gap:4px;overflow-wrap:anywhere}.tab span{font-size:15px;flex:0 0 15px}.pill{display:none}header{margin:0 0 18px}.stats{gap:6px}.stat{padding:11px 8px;border-radius:12px}.stat strong{font-size:23px}.stat span{font-size:11px}.filter-bar{gap:8px;padding:10px}.filter-bar select{min-width:0;flex:1}.panel{padding:16px;border-radius:18px}.flip-card{height:245px}.controls{gap:7px}.controls button{min-width:0;flex:1 1 100px;padding:10px}.rating button{font-size:13px;padding:10px}.word-row{grid-template-columns:1fr 1fr;gap:8px}.word-row>div:last-child{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.word-row .hint{margin:0}.toolbar button{font-size:13px;padding:10px}.section-title,h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+.mode-switch{display:flex;gap:8px;margin:0 0 14px}.mode-switch button{flex:1}.match-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:16px 0}.match-col{display:grid;gap:8px}.match-tile{min-height:58px;overflow-wrap:anywhere;background:#eef5f0;border:2px solid transparent;color:var(--ink);padding:10px}.match-tile.selected{border-color:var(--accent);background:#d9eee3}.match-tile.done{background:#d9eee3;color:#176b54;opacity:.55}.match-tile.error{border-color:#c34d4d;background:#fff0f0}@media(max-width:520px){.match-tile{font-size:13px;padding:8px}.mode-switch button{font-size:13px;padding:10px}}
+
+#bulkText{width:100%;min-height:190px;resize:vertical;padding:14px;border:1px solid var(--line);border-radius:14px;font:inherit;background:#f8faf9} .bulk-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;margin:8px 0}.bulk-row input{min-width:0}.bulk-row small{grid-column:1/-1;color:var(--muted)} #bulkPreview{max-height:440px;overflow:auto} .bulk-row button{padding:10px} #bulkStatus{white-space:pre-wrap} @media(max-width:480px){.bulk-row{grid-template-columns:1fr auto}.bulk-row input:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap"><nav class="tabs" aria-label="Бөлімдер">
+<div class="nav-brand"><span class="brand-mark">T</span><div><strong>Türkçe</strong><small>Жеке оқу кеңістігі</small></div></div>
+<div class="nav-group"><span class="nav-label">ОҚУ</span>
+<button class="tab active" data-tab="study"><span>▤</span> Сөз жаттау</button>
+
+<button class="tab" data-tab="mistakes"><span>↻</span> Қате сөздер</button></div>
+<div class="nav-group"><span class="nav-label">СӨЗДІК</span>
+<button class="tab" data-tab="add"><span>＋</span> Сөз қосу</button>
+<button class="tab" data-tab="list"><span>☷</span> Менің сөздерім</button>
+<button class="tab" data-tab="topics"><span>▱</span> Тақырыптар</button></div>
+<div class="nav-group"><span class="nav-label">ЖАТТЫҒУ</span>
+<button class="tab" data-tab="battle"><span>⚡</span> Сөздер шайқасы</button>
+<button class="tab" data-tab="build"><span>▦</span> Сөзді құрастыр</button>
+<button class="tab" data-tab="match"><span>↔</span> Сәйкестендіру</button>
+<button class="tab" data-tab="translator"><span>⇄</span> Аудармашы</button></div>
+<div class="nav-footer">Күн сайын бір қадам.</div></nav><main class="main">
+  <header>
+    <div>
+      <div class="eyebrow">ЖЕКЕ СӨЗДІК · TÜRKÇE</div><h1>Түрік тілін үйренейік<span class="title-dot">.</span></h1>
+      <p class="sub">Сөздік карточкалары · Үйрен, қайтала, есте сақта</p>
+    </div>
+    <div class="pill">6 айлық жоба</div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><strong id="totalCount">0</strong><span>Барлық сөз</span></div>
+    <div class="stat"><strong id="knownCount">0</strong><span>Білетін сөз</span></div>
+    <div class="stat"><strong id="reviewCount">0</strong><span>Қайталау керек</span></div>
+  </div>
+
+
+<div class="toolbar filter-bar" id="filterBar"><label for="topicFilter">Оқу тақырыбы</label><select id="topicFilter"></select></div>
+
+  <div id="studyModes" class="mode-switch"><button id="freeMode" class="primary">Еркін жаттау</button><button id="smartMode" class="secondary">Ақылды қайталау</button></div>
+<section id="study" class="panel">
+    <div class="study">
+      <h2 class="section-title">Сөздерді қайталау</h2>
+      <div class="progress-line"><div id="progress"></div></div>
+      <div class="counter" id="counter">Әзірге сөз жоқ</div>
+      <div id="cardArea">
+        <div class="empty">Алдымен «Сөз қосу» бөліміне кіріп, алғашқы сөзіңді енгіз.</div>
+      </div>
+      <div class="controls">
+        <button class="secondary" id="shuffleBtn">Араластыру</button>
+        <button class="secondary" id="prevBtn" disabled>← Алдыңғы</button>
+        <button class="primary" id="nextBtn" disabled>Келесі →</button>
+      </div>
+      <div class="rating" id="ratingArea" style="display:none">
+        <button class="danger" id="againBtn">✕ Қайталау керек</button>
+        <button class="primary" id="knownBtn">✓ Білемін</button>
+      </div>
+      <p class="hint">Карточканы бас — аудармасын көр. Содан кейін өзіңді бағала.</p>
+    </div>
+  </section>
+
+  <section id="add" class="panel hidden">
+    <h2 class="section-title">Жаңа сөз енгізу</h2>
+    <div class="toolbar" aria-label="Қосу режимі"><button type="button" class="primary" id="singleAddMode">Жеке қосу</button><button type="button" class="secondary" id="bulkAddMode">Топтап қосу</button></div>
+    <form id="wordForm">
+      <div class="form-grid">
+        <div>
+          <label for="trWord">Түрікше сөз</label>
+          <input id="trWord" placeholder="Мысалы: özgürlük" required maxlength="100">
+        </div>
+        <div>
+          <label for="kkWord">Қазақша аудармасы</label>
+          <input id="kkWord" placeholder="Мысалы: бостандық" required maxlength="160">
+        </div>
+        <button class="primary" type="submit">＋ Қосу</button>
+      </div>
+    <div id="addTopics" class="toolbar"></div></form>
+    <div id="bulkAdd" class="hidden">
+      <label for="bulkText">Сөздер мен аудармалары (әр жұп жеке жолда)</label>
+      <textarea id="bulkText" placeholder="kitap / кітап&#10;okul — мектеп&#10;ev / үй"></textarea>
+      <p class="hint">Бөлгіштер: /, —, –, бос орынмен жазылған -, ; немесе Excel бағандары (Tab). Нөмірленген тізім де қабылданады.</p>
+      <div class="toolbar"><label for="bulkDirection">Бағандардың реті</label><select id="bulkDirection"><option value="tr">Түрікше → Қазақша</option><option value="kk">Қазақша → Түрікше</option></select></div>
+      <label>Тақырыптар (бірнешеуін таңдауға болады)</label><div id="bulkTopics"></div>
+      <div class="toolbar"><input id="bulkNewTopic" placeholder="Жаңа тақырып атауы"><button type="button" class="secondary" id="bulkCreateTopic">Тақырып ашу</button></div>
+      <div class="toolbar"><button type="button" class="primary" id="bulkParse">Алдын ала тексеру</button><button type="button" class="secondary" id="bulkSave" disabled>Сөздерді сақтау</button></div>
+      <p id="bulkStatus" class="hint" role="status" aria-live="polite"></p><div id="bulkPreview"></div>
+    </div>
+    <p class="hint">Әр сөз жеке сақталады. Бір сөзді қайта енгізсең, ескерту көрсетіледі.</p>
+    <div class="notice">Сөздер осы браузердің жадында автоматты сақталады. Басқа құрылғыға өздігінен көшпейді.</div>
+  </section>
+
+  <section id="list" class="panel hidden">
+    <h2 class="section-title">Менің сөздерім</h2>
+    <div class="toolbar">
+      <input id="searchInput" placeholder="Сөзді іздеу..." style="flex:1;min-width:180px">
+      <button class="secondary" id="exportBtn">Экспорттау</button>
+      <button class="secondary" id="importBtn">Импорттау</button>
+      <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+      <button class="danger" id="clearBtn">Барлығын өшіру</button>
+    </div>
+    <div id="wordList" class="word-list"></div>
+  </section>
+
+  <section id="translator" class="panel hidden">
+    <div class="translator">
+      <h2 class="section-title">Түрікше ↔ Қазақша аудармашы</h2>
+      <label for="translateInput">Аударатын мәтін</label>
+      <div class="translate-grid">
+        <textarea id="translateInput" placeholder="Түрікше немесе қазақша мәтінді осында жаз..."></textarea>
+        <div>
+          <label>Аудармасы</label>
+          <div class="result-box" id="translateResult">Аударма осында шығады.</div>
+        </div>
+      </div>
+      <div class="translate-actions">
+        <button class="primary" id="translateBtn">Аудару</button>
+        <button class="secondary" id="swapTranslateBtn">Бағытты ауыстыру</button>
+        <button class="secondary" id="copyTranslateBtn">Аударманы көшіру</button>
+      </div>
+      <h3 class="hint" id="translateDirection">Бағыт: Түрікше → Қазақша</h3>
+      <p class="hint">Аударма интернет арқылы орындалады. Кейбір сөздер мен діни/күрделі мәтіндерді қолмен тексерген дұрыс.</p>
+    </div>
+  </section>
+
+  <section id="battle" class="panel hidden">
+    <div class="quiz">
+      <h2 class="section-title">⚔️ Сөздер шайқасы</h2>
+      <p class="hint">Түрікше сөздің дұрыс қазақша аудармасын төрт нұсқаның ішінен таңда.</p>
+      <div class="stats">
+        <div class="stat"><strong id="quizRound">0</strong><span>Сұрақ</span></div>
+        <div class="stat"><strong id="quizScore">0</strong><span>Дұрыс жауап</span></div>
+        <div class="stat"><strong id="quizAccuracy">0%</strong><span>Дәлдік</span></div>
+      </div>
+      <div id="quizArea"><div class="empty">Ойынды бастау үшін батырманы бас</div></div>
+      <div class="feedback" id="quizFeedback"></div>
+      <div class="controls">
+        <button class="primary" id="startQuizBtn">Ойынды бастау</button>
+        <button class="secondary" id="nextQuizBtn" disabled>Келесі сөз →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="build" class="panel hidden">
+    <div class="practice">
+      <h2 class="section-title">🧩 Сөзді құрастыр</h2>
+      <p class="hint">Қазақша мағынасына қарап, аралас әріптерден түрікше сөзді жина.</p>
+      <div id="buildArea"><div class="empty">Жаттығуды бастау үшін батырманы бас.</div></div>
+      <div class="practice-feedback" id="buildFeedback"></div>
+      <div class="controls">
+        <button class="secondary" id="buildClearBtn">Тазалау</button>
+        <button class="primary" id="buildCheckBtn" disabled>Тексеру</button>
+        <button class="secondary" id="buildNextBtn">Келесі сөз →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="mistakes" class="panel hidden">
+    <div class="practice">
+      <h2 class="section-title">🔄 Қателескен сөздерді қайталау</h2>
+      <p class="hint">Бұл бөлімде қате жауап берген сөздерің жиналады. Дұрыс тапқан сөз тізімнен алынады.</p>
+      <div class="counter" id="mistakeCounter"></div>
+      <div id="mistakeArea"><div class="empty">Қате сөздер әзірге жоқ.</div></div>
+      <div class="practice-feedback" id="mistakeFeedback"></div>
+      <div class="controls">
+        <button class="primary" id="mistakeCheckBtn" disabled>Тексеру</button>
+        <button class="secondary" id="mistakeNextBtn">Келесі сөз →</button>
+      </div>
+    </div>
+  </section>
+<section id="topics" class="panel hidden"><h2>Менің тақырыптарым</h2><form id="topicForm" class="toolbar"><input id="topicName" required placeholder="Жаңа тақырып атауы"><button class="primary">Қосу</button></form><div id="topicRows"></div></section>
+<section id="srs" class="panel hidden"><div class="study"><h2>Ақылды қайталау</h2><div id="srsStats" class="notice"></div><div id="srsArea"></div><div id="srsRating" class="rating"></div><button class="secondary" id="srsRefresh">Жаңарту</button><p class="hint">Жауабыңа қарай келесі қайталау мерзімі есептеледі.</p></div></section>
+<section id="match" class="panel hidden"><div class="study"><h2>Сөздерді сәйкестендіру</h2><p class="hint">Түрікше сөзді және оның қазақша аудармасын таңда.</p><div class="notice" id="matchStats"></div><div class="match-grid"><div><h3>Türkçe</h3><div id="matchTr" class="match-col"></div></div><div><h3>Қазақша</h3><div id="matchKk" class="match-col"></div></div></div><p id="matchFeedback" class="feedback" aria-live="polite"></p><button id="matchStart" class="primary">Жаңа айналым</button></div></section></main></div>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'turkishKazakhFlashcards_v1';
+  let words = loadWords();
+  const TOPIC_KEY='turkishKazakhTopics_v1';
+  let topics=[];try{topics=JSON.parse(localStorage.getItem(TOPIC_KEY)||'[]');if(!Array.isArray(topics))topics=[];}catch{}
+  let topicFilter='';
+  const uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random());
+  const scoped=()=>words.filter(w=>!topicFilter||(topicFilter==='none'?!(w.topics||[]).length:(w.topics||[]).includes(topicFilter)));
+  const saveTopics=()=>localStorage.setItem(TOPIC_KEY,JSON.stringify(topics));
+  let order = [];
+  let index = 0;
+  let flipped = false;
+
+  const $ = id => document.getElementById(id);
+  function loadWords(){
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(data) ? data.filter(w => w && typeof w.tr === 'string' && typeof w.kk === 'string') : [];
+    } catch { return []; }
+  }
+  function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(words)); }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  let studyMode="study";
+  function setTab(name){
+    if(name==="study") name=studyMode;
+    $("studyModes").classList.toggle("hidden", !["study","srs"].includes(name));
+    $("freeMode").className=name==="study"?"primary":"secondary";
+    $("smartMode").className=name==="srs"?"primary":"secondary";
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === (name==="srs"?"study":name)));
+    ['study','add','list','translator','battle','build','mistakes','srs','topics','match'].forEach(id => $(id).classList.toggle('hidden', id !== name));
+    $('filterBar').classList.toggle('hidden', ['translator','topics'].includes(name));
+    document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===name?'page':'false'));
+    if(name === 'topics') renderTopics();
+    if(name === 'srs') renderSrs();
+    if(name === 'match') startMatch();
+    if(name === 'add') renderAddTopics();
+    if(name === 'list') renderList();
+    if(name === 'study') renderCard();
+    if(name === 'battle') renderQuizReady();
+    if(name === 'build') startBuild();
+    if(name === 'mistakes') renderMistake();
+  }
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+  function refreshStats(){
+    $('totalCount').textContent = words.length;
+    $('knownCount').textContent = words.filter(w => w.known).length;
+    $('reviewCount').textContent = words.filter(w => !w.known).length;
+  }
+  function resetOrder(shuffle=false){
+    order = words.map((w,i)=>scoped().includes(w)?i:-1).filter(i=>i>=0);
+    if(shuffle) {
+      for(let i=order.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [order[i],order[j]]=[order[j],order[i]];
+      }
+    }
+    index = 0; flipped = false;
+  }
+  function currentWord(){ return order.length ? words[order[index]] : null; }
+  function renderCard(){
+    refreshStats();
+    const area = $('cardArea');
+    const w = currentWord();
+    if(!w){
+      area.innerHTML = '<div class="empty">Әзірге сөз жоқ. «Сөз қосу» бөлімінен сөз енгіз.</div>';
+      $('counter').textContent = 'Әзірге сөз жоқ';
+      $('progress').style.width = '0%';
+      $('prevBtn').disabled = $('nextBtn').disabled = true;
+      $('ratingArea').style.display = 'none';
+      return;
+    }
+    $('counter').textContent = `Карточка ${index+1} / ${order.length}`;
+    $('progress').style.width = `${((index+1)/order.length)*100}%`;
+    $('prevBtn').disabled = index === 0;
+    $('nextBtn').disabled = index === order.length-1;
+    $('ratingArea').style.display = 'flex';
+    area.innerHTML = `
+      <div class="flip-card ${flipped?'flipped':''}" id="flipCard" role="button" tabindex="0" aria-label="Карточканы аудару">
+        <div class="flip-inner">
+          <div class="face front"><small>Түрікше</small><strong>${escapeHtml(w.tr)}</strong><span class="tap">Аудармасын көру үшін бас</span></div>
+          <div class="face back"><small>Қазақша</small><strong>${escapeHtml(w.kk)}</strong><span class="tap">Түрікше сөзге қайту үшін бас</span></div>
+        </div>
+      </div>`;
+    const card = $('flipCard');
+    card.addEventListener('click', toggleFlip);
+    card.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleFlip();} });
+  }
+  function toggleFlip(){ flipped=!flipped; renderCard(); }
+  function move(delta){
+    const next=index+delta;
+    if(next>=0 && next<order.length){index=next;flipped=false;renderCard();}
+  }
+  $('prevBtn').addEventListener('click',()=>move(-1));
+  $('nextBtn').addEventListener('click',()=>move(1));
+  $('shuffleBtn').addEventListener('click',()=>{resetOrder(true);renderCard();});
+  function markKnown(value){
+    const w=currentWord(); if(!w)return;
+    w.known=value; save(); renderCard();
+  }
+  $('knownBtn').addEventListener('click',()=>markKnown(true));
+  $('againBtn').addEventListener('click',()=>markKnown(false));
+
+  $('wordForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const tr=$('trWord').value.trim(), kk=$('kkWord').value.trim();
+    if(!tr||!kk)return;
+    const duplicate=words.some(w=>w.tr.toLocaleLowerCase('tr')===tr.toLocaleLowerCase('tr'));
+    if(duplicate){alert('Бұл түрікше сөз тізімде бар. Қайталанатын сөз қосылмады.');return;}
+    words.push({id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()+Math.random())),tr,kk,known:false,topics:[...$('addTopics').querySelectorAll('input:checked')].map(x=>x.value)});
+    save(); $('wordForm').reset(); resetOrder(); refreshStats();
+    alert('Сөз сәтті қосылды!');
+    setTab('study');
+  });
+
+  function renderList(){
+    const q=$('searchInput').value.trim().toLocaleLowerCase();
+    const filtered=scoped().filter(w=>w.tr.toLocaleLowerCase().includes(q)||w.kk.toLocaleLowerCase().includes(q));
+    $('wordList').innerHTML = filtered.length ? filtered.map(w=>`
+      <div class="word-row">
+        <div><strong>${escapeHtml(w.tr)}</strong><small>Түрікше</small></div>
+        <div><strong>${escapeHtml(w.kk)}</strong><small>Қазақша · ${w.known?'Білемін':'Қайталау керек'}</small></div>
+        <div><button class="secondary" data-topics="${escapeHtml(w.id)}">Тақырыптар</button><div class="hint">${escapeHtml(topics.filter(t=>(w.topics||[]).includes(t.id)).map(t=>t.name).join(", ")||"Тақырыпсыз")}</div><button class="danger" data-delete="${escapeHtml(w.id)}" aria-label="Өшіру">Өшіру</button></div>
+      </div>`).join('') : '<div class="empty">Сөз табылмады.</div>';
+    $('wordList').querySelectorAll('[data-topics]').forEach(b=>b.onclick=()=>editWordTopics(b));
+    $('wordList').querySelectorAll('[data-delete]').forEach(btn=>btn.addEventListener('click',()=>{
+      const id=btn.dataset.delete;
+      if(!confirm('Осы сөзді өшіресің бе?'))return;
+      words=words.filter(w=>String(w.id)!==id);save();resetOrder();renderList();refreshStats();
+    }));
+  }
+  $('searchInput').addEventListener('input',renderList);
+  $('clearBtn').addEventListener('click',()=>{
+    if(!words.length)return;
+    if(confirm('Барлық сөздер мен олардың нәтижесін біржола өшіресің бе?')){
+      words=[];save();resetOrder();renderList();renderCard();
+    }
+  });
+  $('exportBtn').addEventListener('click',()=>{
+    const blob=new Blob([JSON.stringify({words,topics,mistakeIds},null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');
+    a.href=url;a.download='turik-kazaksha-sozder.json';a.click();URL.revokeObjectURL(url);
+  });
+  $('importBtn').addEventListener('click',()=>$('importFile').click());
+  $('importFile').addEventListener('change',async e=>{
+    const file=e.target.files[0];if(!file)return;
+    try{
+      const backup=JSON.parse(await file.text());
+      const incoming=Array.isArray(backup)?backup:backup.words;
+      if(Array.isArray(backup.topics)){for(const t of backup.topics){if(t&&typeof t.id==='string'&&typeof t.name==='string'&&!topics.some(x=>x.id===t.id))topics.push(t);}saveTopics();refreshTopics();}
+      if(!Array.isArray(incoming))throw new Error();
+      let added=0;
+      incoming.forEach(w=>{
+        if(w && typeof w.tr==='string' && typeof w.kk==='string' &&
+          !words.some(x=>x.tr.toLocaleLowerCase('tr')===w.tr.trim().toLocaleLowerCase('tr'))){
+          words.push({id:(crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())),tr:w.tr.trim(),kk:w.kk.trim(),known:!!w.known,topics:Array.isArray(w.topics)?w.topics.filter(id=>topics.some(t=>t.id===id)):[],srs:w.srs}); if(Array.isArray(backup.mistakeIds)&&backup.mistakeIds.includes(String(w.id)))mistakeIds.push(String(words[words.length-1].id));added++;
+        }
+      });
+      save();saveMistakes();resetOrder();renderList();refreshStats();alert(`${added} сөз импортталды.`);
+    }catch{alert('Файлды оқу мүмкін болмады. Дұрыс JSON файлын таңда.');}
+    e.target.value='';
+  });
+
+
+  // Онлайн аудармашы (MyMemory API)
+  let translateDirection = 'tr|kk';
+  function updateTranslateDirection(){
+    $('translateDirection').textContent = 'Бағыт: ' + (translateDirection === 'tr|kk' ? 'Түрікше → Қазақша' : 'Қазақша → Түрікше');
+  }
+  $('swapTranslateBtn').addEventListener('click',()=>{
+    translateDirection = translateDirection === 'tr|kk' ? 'kk|tr' : 'tr|kk';
+    updateTranslateDirection();
+    const old = $('translateInput').value;
+    $('translateInput').value = $('translateResult').textContent === 'Аударма осында шығады.' ? old : $('translateResult').textContent;
+    $('translateResult').textContent = old || 'Аударма осында шығады.';
+  });
+  $('translateBtn').addEventListener('click',async()=>{
+    const text = $('translateInput').value.trim();
+    if(!text){alert('Алдымен мәтін енгіз.');return;}
+    $('translateBtn').disabled = true;
+    $('translateBtn').textContent = 'Аударылып жатыр...';
+    $('translateResult').textContent = 'Күте тұр...';
+    try{
+      const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=' + translateDirection;
+      const response = await fetch(url);
+      if(!response.ok) throw new Error('network');
+      const data = await response.json();
+      const translated = data && data.responseData && data.responseData.translatedText;
+      if(!translated) throw new Error('empty');
+      $('translateResult').textContent = translated;
+    }catch(e){
+      $('translateResult').textContent = 'Аударма сервисіне қосылу мүмкін болмады. Интернетті тексер немесе Google Translate арқылы аш.';
+      const a = document.createElement('a');
+      a.href = 'https://translate.google.com/?sl=' + (translateDirection==='tr|kk'?'tr':'kk') + '&tl=' + (translateDirection==='tr|kk'?'kk':'tr') + '&text=' + encodeURIComponent(text) + '&op=translate';
+      a.target = '_blank'; a.rel='noopener'; a.textContent = ' Google Translate-те ашу';
+      $('translateResult').appendChild(document.createElement('br'));
+      $('translateResult').appendChild(a);
+    }finally{
+      $('translateBtn').disabled = false;
+      $('translateBtn').textContent = 'Аудару';
+    }
+  });
+  $('copyTranslateBtn').addEventListener('click',async()=>{
+    const value = $('translateResult').textContent;
+    try{await navigator.clipboard.writeText(value);alert('Аударма көшірілді.');}
+    catch{alert('Көшіру мүмкін болмады. Мәтінді қолмен белгіле.');}
+  });
+  updateTranslateDirection();
+
+  // Сөздер шайқасы
+  let quizCurrent = null, quizAnswered = false, quizRound = 0, quizScore = 0;
+  let quizDeck = [];
+  function renderQuizReady(){
+    if(words.length < 4){
+      $('quizArea').innerHTML = '<div class="empty">Ойынды бастау үшін «Менің сөздерім» бөліміне кемінде 4 сөз енгіз. Қазір: '+words.length+' сөз.</div>';
+      $('nextQuizBtn').disabled = true;
+    }
+  }
+  function startQuiz(){
+    if(words.length < 4){renderQuizReady();return;}
+    quizRound=0;quizScore=0;
+    // Әр сөзді бір реттен ғана қолданатын араластырылған кезек
+    quizDeck=scoped().map(w=>w.id);
+    for(let i=quizDeck.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [quizDeck[i],quizDeck[j]]=[quizDeck[j],quizDeck[i]];
+    }
+    $('startQuizBtn').textContent='Қайта бастау';
+    showQuizQuestion();
+  }
+  function showQuizQuestion(){
+    if(words.length < 4){renderQuizReady();return;}
+    // Ойын барысында өшірілген сөздерді өткізіп жіберу
+    let nextId=null, correct=null;
+    while(quizDeck.length && !correct){
+      nextId=quizDeck.shift();
+      correct=words.find(w=>String(w.id)===String(nextId));
+    }
+    if(!correct){
+      quizCurrent=null;
+      $('quizArea').innerHTML='<div class="empty">🎉 Жарайсың! Барлық сөзді қайталап шықтың.<br></div>';
+      $('quizFeedback').textContent='Нәтиже: '+quizScore+' / '+quizRound+' дұрыс жауап';
+      $('nextQuizBtn').disabled=true;
+      $('startQuizBtn').textContent='Қайта ойнау';
+      $('quizRound').textContent=quizRound;
+      $('quizScore').textContent=quizScore;
+      $('quizAccuracy').textContent=quizRound ? Math.round(quizScore/quizRound*100)+'%' : '0%';
+      return;
+    }
+    quizAnswered=false;
+    $('quizRound').textContent=quizRound+1;
+    $('quizScore').textContent=quizScore;
+    $('quizAccuracy').textContent=quizRound ? Math.round(quizScore/quizRound*100)+'%' : '0%';
+    $('quizFeedback').textContent='';
+    $('nextQuizBtn').disabled=true;
+    const distractors = words.filter(w => String(w.id) !== String(correct.id));
+
+      for(let i=distractors.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));
+      [distractors[i],distractors[j]]=[distractors[j],distractors[i]];}    
+  const options=[correct,...distractors.slice(0,3)];
+    for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}
+    quizCurrent=correct;
+    $('quizArea').innerHTML='<div class="counter">Дұрыс аудармасын тап</div><div class="quiz-word">'+escapeHtml(correct.tr)+'</div><div class="answer-grid">'+options.map((w,i)=>'<button class="answer-option" data-answer="'+escapeHtml(w.id)+'">'+(i+1)+'. '+escapeHtml(w.kk)+'</button>').join('')+'</div>';
+    $('quizArea').querySelectorAll('[data-answer]').forEach(btn=>btn.addEventListener('click',()=>chooseQuizAnswer(btn)));
+  }
+  function chooseQuizAnswer(btn){
+    if(quizAnswered)return;
+    quizAnswered=true;quizRound++;
+    const isCorrect=String(btn.dataset.answer)===String(quizCurrent.id);
+    if(isCorrect){quizScore++;$('quizFeedback').textContent='✓ Дұрыс! Жарайсың!';}
+    else { $('quizFeedback').textContent='✕ Қате. Дұрыс жауап: '+quizCurrent.kk; addMistake(quizCurrent); }
+    $('quizArea').querySelectorAll('[data-answer]').forEach(option=>{
+      option.disabled=true;
+      if(String(option.dataset.answer)===String(quizCurrent.id))option.classList.add('correct');
+      else if(option===btn)option.classList.add('wrong');
+    });
+    $('quizScore').textContent=quizScore;
+    $('quizAccuracy').textContent=Math.round(quizScore/quizRound*100)+'%';
+    $('quizRound').textContent=quizRound;
+    $('nextQuizBtn').disabled=false;
+  }
+  $('startQuizBtn').addEventListener('click',startQuiz);
+  $('nextQuizBtn').addEventListener('click',showQuizQuestion);
+
+
+  // Қате сөздерді браузер жадында сақтау
+  const MISTAKES_KEY = 'turkishKazakhMistakes_v1';
+  let mistakeIds = loadMistakes();
+  function loadMistakes(){
+    try {
+      const saved = JSON.parse(localStorage.getItem(MISTAKES_KEY) || '[]');
+      return Array.isArray(saved) ? saved : [];
+    } catch { return []; }
+  }
+  function saveMistakes(){
+    // Сөз өшірілсе, оның ID-сін де қате тізімінен алып тастау
+    mistakeIds = mistakeIds.filter(id => words.some(w => String(w.id) === String(id)));
+    localStorage.setItem(MISTAKES_KEY, JSON.stringify([...new Set(mistakeIds.map(String))]));
+    mistakeIds = [...new Set(mistakeIds.map(String))];
+    refreshStats();
+  }
+  function addMistake(word){
+    if(!word) return;
+    if(!mistakeIds.includes(String(word.id))) mistakeIds.push(String(word.id));
+    saveMistakes();
+  }
+  function removeMistake(word){
+    if(!word) return;
+    mistakeIds = mistakeIds.filter(id => id !== String(word.id));
+    saveMistakes();
+  }
+
+  // Карточкада "Қайталау керек" таңдалса, қате сөздерге қосу
+  const originalMarkKnown = markKnown;
+  // markKnown функциясының бастапқы әрекетін сақтай отырып, қате тізімін жаңарту
+  $('againBtn').removeEventListener('click',()=>markKnown(false));
+  $('againBtn').addEventListener('click',()=>{
+    const w = currentWord();
+    if(w) addMistake(w);
+    markKnown(false);
+  });
+  $('knownBtn').addEventListener('click',()=>{
+    const w = currentWord();
+    if(w) removeMistake(w);
+  });
+
+  // 3. СӨЗДІ ҚҰРАСТЫРУ
+  let buildWord = null;
+  let buildChosen = [];
+  let buildLocked = false;
+  let buildDeck = [];
+  let buildFinished = false;
+
+  function shuffleArray(items){
+    const result = [...items];
+    for(let i=result.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [result[i],result[j]]=[result[j],result[i]];
+    }
+    return result;
+  }
+  function makeBuildDeck(){
+    buildDeck = shuffleArray(scoped().map(w=>String(w.id)));
+    buildFinished = false;
+  }
+  function startBuild(){
+    if(!scoped().length){
+      buildWord = null;
+      $('buildArea').innerHTML = '<div class="empty">Алдымен «Сөз қосу» бөлімінен сөз енгіз.</div>';
+      $('buildCheckBtn').disabled = true;
+      $('buildNextBtn').textContent = 'Келесі сөз →';
+      return;
+    }
+    // Бөлімге қайта кіргенде ағымдағы сөз сақталады
+    if(buildWord){
+      renderBuild();
+      return;
+    }
+    if(!buildDeck.length) makeBuildDeck();
+
+    const nextId = buildDeck.shift();
+    buildWord = words.find(w=>String(w.id)===String(nextId));
+    if(!buildWord){
+      startBuild();
+      return;
+    }
+    buildChosen = [];
+    buildLocked = false;
+    buildFinished = false;
+    $('buildFeedback').textContent = '';
+    $('buildNextBtn').textContent = 'Келесі сөз →';
+    renderBuild();
+  }
+  function renderBuild(){
+    if(!buildWord) return;
+    const chars = Array.from(buildWord.tr);
+    if(!buildWord._tiles){
+      buildWord._tiles = shuffleArray(chars.map((ch,i)=>({ch,key:i})));
+    }
+    const tiles = buildWord._tiles;
+    $('buildArea').innerHTML = `
+      <div class="counter">Қазақша мағынасы</div>
+      <div class="practice-word">${escapeHtml(buildWord.kk)}</div>
+      <div class="controls" style="margin:8px 0 14px">
+        <button class="secondary" type="button" id="listenBuildWord">🔊 Түрікше тыңдау</button>
+      </div>
+      <div class="counter">Құрастырылған сөз</div>
+      <div class="built-letters">${buildChosen.map((item,i)=>`<button class="built-slot" data-remove="${i}" ${buildLocked?'disabled':''}>${escapeHtml(item.ch)}</button>`).join('') || '<span class="hint">Әріптерді төменнен таңда</span>'}</div>
+      <div class="counter">Әріптер</div>
+      <div class="letter-bank">${tiles.map((item)=>`<button class="letter-tile" data-tile="${item.key}" ${buildChosen.some(x=>x.key===item.key)||buildLocked?'disabled':''}>${escapeHtml(item.ch)}</button>`).join('')}</div>`;
+    $('listenBuildWord').addEventListener('click',()=>{
+      if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
+        $('buildFeedback').textContent='Бұл браузерде дыбыстап оқу функциясы қолжетімсіз.';
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(buildWord.tr);
+      utterance.lang = 'tr-TR';
+      utterance.rate = 0.85;
+      utterance.pitch = 1;
+      window.speechSynthesis.speak(utterance);
+    });
+    $('buildArea').querySelectorAll('[data-tile]').forEach(btn=>btn.addEventListener('click',()=>{
+      if(buildLocked) return;
+      const key=Number(btn.dataset.tile);
+      const item=tiles.find(x=>x.key===key);
+      if(item && !buildChosen.some(x=>x.key===key)){
+        buildChosen.push(item);
+        renderBuild();
+      }
+    }));
+    $('buildArea').querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',()=>{
+      if(buildLocked) return;
+      buildChosen.splice(Number(btn.dataset.remove),1);
+      renderBuild();
+    }));
+    $('buildCheckBtn').disabled = buildChosen.length !== chars.length || buildLocked;
+  }
+  $('buildClearBtn').addEventListener('click',()=>{
+    if(!buildWord || buildLocked) return;
+    buildChosen=[];
+    $('buildFeedback').textContent='';
+    renderBuild();
+  });
+  $('buildCheckBtn').addEventListener('click',()=>{
+    if(!buildWord || buildLocked) return;
+    const answer=buildChosen.map(x=>x.ch).join('');
+    if(answer.toLocaleLowerCase('tr')===buildWord.tr.toLocaleLowerCase('tr')){
+      $('buildFeedback').textContent='✓ Дұрыс! Жарайсың!';
+      removeMistake(buildWord);
+    } else {
+      $('buildFeedback').textContent='✕ Қате. Дұрыс жауап: '+buildWord.tr;
+      addMistake(buildWord);
+    }
+    buildLocked=true;
+    $('buildCheckBtn').disabled=true;
+    renderBuild();
+  });
+  $('buildNextBtn').addEventListener('click',()=>{
+    if(buildWord) delete buildWord._tiles;
+    buildWord=null;
+    buildChosen=[];
+    buildLocked=false;
+    if(!buildDeck.length){
+      if(!buildFinished){
+        buildFinished=true;
+        $('buildArea').innerHTML='<div class="empty">🎉 Керемет! Барлық сөзді бір реттен қайталап шықтың.</div>';
+        $('buildFeedback').textContent='Бұл айналымда сөздер қайталанған жоқ.';
+        $('buildCheckBtn').disabled=true;
+        $('buildNextBtn').textContent='Жаңа айналымды бастау';
+        return;
+      }
+      makeBuildDeck();
+    }
+    startBuild();
+  });
+
+  // 4. ҚАТЕ СӨЗДЕРДІ ҚАЙТАЛАУ
+  let currentMistake = null;
+  function renderMistake(){
+    saveMistakes();
+    const pending = scoped().filter(w=>mistakeIds.includes(String(w.id)));
+    $('mistakeCounter').textContent = `Қайталау керек: ${pending.length} сөз`;
+    $('mistakeFeedback').textContent='';
+    if(!pending.length){
+      currentMistake=null;
+      $('mistakeArea').innerHTML='<div class="empty">🎉 Қате сөздер жоқ! Барлығын дұрыс орындадың.</div>';
+      $('mistakeCheckBtn').disabled=true;
+      return;
+    }
+    if(!currentMistake || !pending.includes(currentMistake)){
+      currentMistake=pending[Math.floor(Math.random()*pending.length)];
+    }
+    $('mistakeArea').innerHTML=`
+      <div class="counter">Қазақша мағынасы</div>
+      <div class="practice-word">${escapeHtml(currentMistake.kk)}</div>
+      <input class="practice-input" id="mistakeAnswer" placeholder="Түрікше сөзді жаз..." autocomplete="off">
+    `;
+    $('mistakeCheckBtn').disabled=false;
+    $('mistakeAnswer').addEventListener('keydown',e=>{
+      if(e.key==='Enter' && !$('mistakeCheckBtn').disabled) checkMistakeAnswer();
+    });
+    $('mistakeAnswer').focus();
+  }
+  function checkMistakeAnswer(){
+    if(!currentMistake) return;
+    const answer=$('mistakeAnswer').value.trim();
+    if(answer.toLocaleLowerCase('tr')===currentMistake.tr.toLocaleLowerCase('tr')){
+      $('mistakeFeedback').textContent='✓ Дұрыс! Бұл сөз қайталау тізімінен алынды.';
+      removeMistake(currentMistake);
+      currentMistake=null;
+      $('mistakeCheckBtn').disabled=true;
+      $('mistakeCounter').textContent=`Қайталау керек: ${mistakeIds.length} сөз`;
+    } else {
+      $('mistakeFeedback').textContent='✕ Әлі қате. Дұрыс жауап: '+currentMistake.tr;
+      addMistake(currentMistake);
+    }
+  }
+  $('mistakeCheckBtn').addEventListener('click',checkMistakeAnswer);
+  $('mistakeNextBtn').addEventListener('click',()=>{
+    currentMistake=null;
+    renderMistake();
+  });
+
+  // Сөздер шайқасында қате жауап берілсе, қате тізіміне енгізу
+
+  function checks(w){return topics.map(t=>`<label class="topic-check"><input type="checkbox" value="${escapeHtml(t.id)}" ${(w.topics||[]).includes(t.id)?'checked':''}>${escapeHtml(t.name)}</label>`).join('')||'Әзірге тақырып жоқ. Тақырыптар бөлімінен қос.';}
+  function renderAddTopics(){const ids=topicFilter&&topicFilter!=='none'?[topicFilter]:[];$('addTopics').innerHTML=checks({topics:ids});$('bulkTopics').innerHTML=checks({topics:ids});}
+  function refreshTopics(){if(topicFilter&&topicFilter!=='none'&&!topics.some(t=>t.id===topicFilter))topicFilter='';$('topicFilter').innerHTML='<option value="">Барлық сөздер</option><option value="none">Тақырыпсыз</option>'+topics.map(t=>`<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`).join('');$('topicFilter').value=topicFilter;}
+  function editWordTopics(b){const w=words.find(x=>String(x.id)===b.dataset.topics);if(!w)return;const box=document.createElement('div');box.innerHTML=checks(w)+'<button class="primary">Сақтау</button>';b.replaceWith(box);box.querySelector('button').onclick=()=>{w.topics=[...box.querySelectorAll('input:checked')].map(x=>x.value);save();resetOrder();renderList();};}
+  function renderTopics(){$('topicRows').innerHTML=topics.map(t=>`<div class="topic-row"><strong>${escapeHtml(t.name)}</strong> · ${words.filter(w=>(w.topics||[]).includes(t.id)).length} сөз <button class="secondary" data-rename="${escapeHtml(t.id)}">Атауын өзгерту</button> <button class="danger" data-remove-topic="${escapeHtml(t.id)}">Өшіру</button></div>`).join('')||'<p>Әзірге тақырып жоқ.</p>'; $('topicRows').querySelectorAll('[data-rename]').forEach(b=>b.onclick=()=>{const t=topics.find(x=>x.id===b.dataset.rename);const n=prompt('Жаңа атау',t.name);if(n&&n.trim()){t.name=n.trim();saveTopics();refreshTopics();renderTopics();}});$('topicRows').querySelectorAll('[data-remove-topic]').forEach(b=>b.onclick=()=>{if(!confirm('Тақырып өшіріледі, сөздер сақталады. Жалғастыру керек пе?'))return;topics=topics.filter(t=>t.id!==b.dataset.removeTopic);words.forEach(w=>w.topics=(w.topics||[]).filter(id=>id!==b.dataset.removeTopic));save();saveTopics();refreshTopics();resetOrder();renderTopics();});}
+  $('topicForm').onsubmit=e=>{e.preventDefault();const name=$('topicName').value.trim();if(!name)return;topics.push({id:uid(),name});saveTopics();refreshTopics();renderTopics();e.target.reset();};
+  $('topicFilter').onchange=()=>{topicFilter=$('topicFilter').value;resetOrder();buildWord=null;buildDeck=[];buildFinished=false;currentMistake=null;quizDeck=[];quizCurrent=null;$('quizArea').innerHTML='<div class="empty">Ойынды бастау үшін батырманы бас</div>';$('nextQuizBtn').disabled=true;setTab(document.querySelector('.tab.active').dataset.tab);};
+  let srsWord=null;
+  function intervals(w){const d=Math.max(1,Number(w.srs?.days)||1);return [1/1440,Math.max(1,d*1.2),Math.max(3,d*2),Math.max(7,d*3)].map(x=>Math.min(365,x));}
+  function renderSrs(){const now=Date.now(), pool=scoped(),due=pool.filter(w=>!(w.srs?.due>now)).sort((a,b)=>(a.srs?.due||0)-(b.srs?.due||0));$('srsStats').textContent=`Қазір қайталау: ${due.length} · Кейін: ${pool.length-due.length} · Барлығы: ${pool.length}`;srsWord=due[0];$('srsRating').innerHTML='';if(!srsWord){$('srsArea').innerHTML='<div class="empty">Қазір қайталайтын сөз жоқ. Кейін қайта кел.</div>';return;}$('srsArea').innerHTML=`<div class="quiz-word">${escapeHtml(srsWord.tr)}</div><button class="primary" id="revealSrs">Аудармасын көрсету</button>`;$('revealSrs').onclick=()=>{const w=srsWord;$('srsArea').innerHTML=`<div class="quiz-word">${escapeHtml(w.tr)}</div><h2>${escapeHtml(w.kk)}</h2>`;const ds=intervals(w);['Ұмыттым','Қиын','Білемін','Оңай'].forEach((label,i)=>{const b=document.createElement('button');b.className=i===0?'danger':'secondary';b.textContent=label+' · '+(i===0?'1 минут':Math.round(ds[i]*10)/10+' күн');b.onclick=()=>{w.srs={days:i===0?0:ds[i],due:Date.now()+ds[i]*86400000,reviews:(Number(w.srs?.reviews)||0)+1};save();renderSrs();};$('srsRating').append(b);});};}
+  $('srsRefresh').onclick=renderSrs;
+
+  $('freeMode').onclick=()=>{studyMode='study';setTab('study');};
+  $('smartMode').onclick=()=>{studyMode='srs';setTab('srs');};
+  let matchDeck=[], matchRight=[], matchDone=new Set(), matchPick=null, matchErrors=0, matchTimer=null, matchLocked=false;
+  function startMatch(){
+    clearTimeout(matchTimer);matchLocked=false;matchPick=null;matchErrors=0;matchDone=new Set();
+    const seen=new Set();matchDeck=shuffleArray(scoped()).filter(w=>{const k=w.kk.trim().toLocaleLowerCase('kk');if(seen.has(k))return false;seen.add(k);return true;}).slice(0,6);
+    matchRight=shuffleArray(matchDeck);$('matchFeedback').textContent=matchDeck.length<2?'Кемінде екі түрлі аудармасы бар сөз қажет.':'Түрікше сөзден немесе аудармасынан баста.';renderMatch();
+  }
+  function renderMatch(){
+    $('matchStats').textContent=`Дұрыс жұп: ${matchDone.size} / ${matchDeck.length} · Қате: ${matchErrors}`;
+    for(const [side,deck] of [['tr',matchDeck],['kk',matchRight]]){
+      const el=$(side==='tr'?'matchTr':'matchKk');el.replaceChildren();
+      for(const w of deck){const b=document.createElement('button');b.className='match-tile';b.textContent=w[side];b.disabled=matchDone.has(w)||matchDeck.length<2||matchLocked;b.classList.toggle('done',matchDone.has(w));b.classList.toggle('selected',matchPick?.word===w&&matchPick?.side===side);b.setAttribute('aria-pressed',String(matchPick?.word===w&&matchPick?.side===side));b.onclick=()=>chooseMatch(w,side,b);el.append(b);}
+    }
+  }
+  function chooseMatch(word,side,button){
+    if(matchLocked||matchDone.has(word))return;
+    if(!matchPick||matchPick.side===side){matchPick=matchPick?.word===word&&matchPick.side===side?null:{word,side};renderMatch();return;}
+    if(matchPick.word===word){matchDone.add(word);matchPick=null;$('matchFeedback').textContent=matchDone.size===matchDeck.length?'Керемет! Барлық жұпты таптың!':'Дұрыс!';renderMatch();return;}
+    matchErrors++;addMistake(side==='tr'?word:matchPick.word);matchLocked=true;button.classList.add('error');document.querySelector('#match .selected')?.classList.add('error');$('matchFeedback').textContent='Қате жұп. Қайта байқап көр!';$('matchStats').textContent=`Дұрыс жұп: ${matchDone.size} / ${matchDeck.length} · Қате: ${matchErrors}`;
+    matchTimer=setTimeout(()=>{matchPick=null;matchLocked=false;renderMatch();},650);
+  }
+  $('matchStart').onclick=startMatch;
+
+
+  let bulkRows=[];
+  function parseBulk(text,reverse){return text.split(/\r?\n/).map((raw,i)=>({raw:raw.trim().replace(/^\s*(?:\d+[.)]\s*|[•*]\s+|-\s+)/,''),line:i+1})).filter(x=>x.raw).map(({raw,line})=>{const m=raw.match(/\t+|\s*[\/;—–]\s*|\s+-\s+/);let a=m?raw.slice(0,m.index).trim():raw,b=m?raw.slice(m.index+m[0].length).trim():'';return {tr:reverse?b:a,kk:reverse?a:b,line};});}
+  const bulkKey=s=>s.trim().normalize('NFC').toLocaleLowerCase('tr');
+  function classifyBulk(rows,existing){const seen=new Set(existing.map(w=>bulkKey(w.tr)));return rows.map(r=>{if(!r.tr.trim()||!r.kk.trim()||r.tr.trim().length>100||r.kk.trim().length>160)return 'invalid';const key=bulkKey(r.tr);if(seen.has(key))return 'duplicate';seen.add(key);return 'ready';});}
+  function bulkSummary(){const statuses=classifyBulk(bulkRows,words);const n=statuses.filter(x=>x==='ready').length,d=statuses.filter(x=>x==='duplicate').length,b=statuses.filter(x=>x==='invalid').length;$('bulkStatus').textContent=`Қосуға дайын: ${n} · Қайталанған: ${d} · Түзету керек: ${b}`;$('bulkSave').disabled=!n||!!b;$('bulkPreview').querySelectorAll('small').forEach((el,i)=>{el.textContent=`${bulkRows[i].line}-жол: `+({ready:'Дайын',duplicate:'Қайталанған — қосылмайды',invalid:'Екі бағанды тексер (100 / 160 таңбаға дейін)'}[statuses[i]]);});}
+  function renderBulk(){const box=$('bulkPreview');box.replaceChildren();bulkRows.forEach((r,i)=>{const row=document.createElement('div');row.className='bulk-row';for(const [key,label] of [['tr','Түрікше'],['kk','Қазақша']]){const input=document.createElement('input');input.value=r[key];input.placeholder=label;input.setAttribute('aria-label',`${r.line}-жол: ${label}`);input.oninput=()=>{r[key]=input.value;bulkSummary();};row.append(input);}const remove=document.createElement('button');remove.type='button';remove.className='danger';remove.textContent='Өшіру';remove.onclick=()=>{bulkRows.splice(i,1);renderBulk();};row.append(remove,document.createElement('small'));box.append(row);});bulkSummary();}
+  function invalidateBulk(){bulkRows=[];$('bulkPreview').replaceChildren();$('bulkSave').disabled=true;$('bulkStatus').textContent='Алдын ала тексеру батырмасын бас.';}
+  function addMode(bulk){$('wordForm').classList.toggle('hidden',bulk);$('bulkAdd').classList.toggle('hidden',!bulk);$('singleAddMode').className=bulk?'secondary':'primary';$('bulkAddMode').className=bulk?'primary':'secondary';}
+  $('singleAddMode').onclick=()=>addMode(false);$('bulkAddMode').onclick=()=>addMode(true);
+  $('bulkText').oninput=invalidateBulk;$('bulkDirection').onchange=invalidateBulk;
+  $('bulkParse').onclick=()=>{bulkRows=parseBulk($('bulkText').value,$('bulkDirection').value==='kk');renderBulk();};
+  $('bulkCreateTopic').onclick=()=>{const name=$('bulkNewTopic').value.trim();if(!name)return;const ids=[...$('bulkTopics').querySelectorAll('input:checked')].map(x=>x.value);let t=topics.find(x=>x.name.toLocaleLowerCase()===name.toLocaleLowerCase());if(!t){t={id:uid(),name};topics.push(t);saveTopics();}ids.push(t.id);refreshTopics();$('bulkTopics').innerHTML=checks({topics:ids});$('addTopics').innerHTML=checks({topics:ids});$('bulkNewTopic').value='';};
+  $('bulkSave').onclick=()=>{const statuses=classifyBulk(bulkRows,words);if(statuses.includes('invalid')){bulkSummary();return;}const ids=[...$('bulkTopics').querySelectorAll('input:checked')].map(x=>x.value);const fresh=bulkRows.filter((r,i)=>statuses[i]==='ready').map(r=>({id:uid(),tr:r.tr.trim().normalize('NFC'),kk:r.kk.trim().normalize('NFC'),known:false,topics:[...ids]}));if(!fresh.length)return;const previous=words;words=[...words,...fresh];try{save();}catch(e){words=previous;$('bulkStatus').textContent='Сақтау мүмкін болмады. Браузер жадын тексер.';return;}resetOrder();refreshStats();$('bulkText').value='';invalidateBulk();$('bulkStatus').textContent=`${fresh.length} сөз сәтті қосылды! ${statuses.filter(x=>x==='duplicate').length} қайталанған сөз өткізілді.`;};
+
+  refreshTopics();renderAddTopics();resetOrder();renderCard();refreshStats();saveMistakes();
+})();
+
+
+
+
+
+
+</script>
+</body>
+</html>
+
+
